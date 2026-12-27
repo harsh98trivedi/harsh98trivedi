@@ -1,0 +1,44 @@
+name: Update Profile README & Animated Banner
+
+on:
+  schedule:
+    # Run every day at 00:30 UTC (06:00 IST)
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/update_readme.py"
+      - ".github/workflows/update-profile.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install pyyaml pillow
+
+      - name: Generate README.md and SVG assets
+        run: python scripts/update_readme.py
+
+      - name: Commit and push changes if updated
+        run: |
+          if git diff --quiet README.md assets/*.svg scripts/sprite-64bit.png scripts/sprite-wave-64bit.png; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/*.svg scripts/sprite-64bit.png scripts/sprite-wave-64bit.png
+          git commit -m "chore: update profile README and SVG assets"
+          git push
