@@ -752,7 +752,7 @@ def generate_banner_svg(
         for i, (k, u, lbl, col) in enumerate(header_socials)
     )
 
-    # Build clickable colored marquee items with hover underline + Matrix green glow!
+    # Build clickable colored marquee items with exact pixel-matched seamless loop!
     mq_palette = [
         THEME["orange"],
         THEME["amber"],
@@ -764,16 +764,22 @@ def generate_banner_svg(
         THEME["teal"],
         THEME["green"],
     ]
-    mq_items = projects[:10] * 2
+    mq_base = projects[:10]
+    mq_sep = "\u00a0\u00a0|\u00a0\u00a0"
     mq_parts: list[str] = []
-    for idx, p in enumerate(mq_items):
+    mq_chars = 0
+    for idx, p in enumerate(mq_base):
         col = mq_palette[idx % len(mq_palette)]
         p_link = esc(p["link"] or website_url)
-        p_name = esc(p["name"])
-        mq_parts.append(f'<a href="{p_link}" target="_blank" class="mq-link"><tspan fill="{col}">{p_name}</tspan></a>')
-        if idx < len(mq_items) - 1:
-            mq_parts.append(f'<tspan fill="#334155">   |   </tspan>')
-    marquee_svg = "".join(mq_parts)
+        p_name = p["name"]
+        mq_parts.append(f'<a href="{p_link}" target="_blank" class="mq-link"><tspan fill="{col}">{esc(p_name)}</tspan></a>')
+        mq_parts.append(f'<tspan fill="#334155">{mq_sep}</tspan>')
+        mq_chars += len(p_name) + len(mq_sep)
+    marquee_copy_svg = "".join(mq_parts)
+    # Exact monospace char width at font-size 16 (matching typewriter ratio 10.22 / 17 * 16 = 9.62)
+    mq_loop_px = round(mq_chars * 9.62, 1)
+    mq_dur_s = max(24, round(mq_loop_px / 68))
+    mq_x2 = round(68 + mq_loop_px, 1)
     matrix_rain_header = build_matrix_rain(1280, 720, columns=26, seed_offset=2)
 
     bg = THEME["bg"]
@@ -840,7 +846,7 @@ def generate_banner_svg(
       }}
       @keyframes marquee {{
         0% {{ transform: translateX(0px); }}
-        100% {{ transform: translateX(-1180px); }}
+        100% {{ transform: translateX(-{mq_loop_px:.1f}px); }}
       }}
       @keyframes blinkCursor {{
         0%, 49% {{ opacity: 1; }}
@@ -943,7 +949,7 @@ def generate_banner_svg(
       .sprite-float {{ animation: spriteIdle 2.2s steps(2, end) infinite; }}
       .wave-arm {{ transform-origin: 0px 0px; animation: waveHand 1.6s ease-in-out infinite; }}
       .blink-overlay {{ animation: blinkBoth 5.8s steps(1) infinite; }}
-      .ticker-track {{ animation: marquee 28s linear infinite; }}
+      .ticker-track {{ animation: marquee {mq_dur_s}s linear infinite; }}
       .ticker-box:hover .ticker-track {{ animation-play-state: paused; }}
       .ticker-box:hover .ticker-border {{ stroke: {c_green}; stroke-width: 1.5; }}
       .mq-link {{ cursor: pointer; transition: fill 0.18s ease, filter 0.18s ease; }}
@@ -1182,7 +1188,8 @@ def generate_banner_svg(
       <rect class="ticker-border" x="46" y="628" width="1188" height="52" rx="14" fill="{surf}" stroke="{bdr}" stroke-width="1.2"/>
       <g clip-path="url(#tickerClip)">
         <g class="ticker-track">
-          <text x="68" y="660" class="mono" font-size="16" font-weight="600">{marquee_svg}</text>
+          <text x="68" y="660" class="mono" font-size="16" font-weight="600">{marquee_copy_svg}</text>
+          <text x="{mq_x2:.1f}" y="660" class="mono" font-size="16" font-weight="600">{marquee_copy_svg}</text>
         </g>
       </g>
     </g>
