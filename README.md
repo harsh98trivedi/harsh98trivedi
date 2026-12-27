@@ -102,7 +102,7 @@ I live in India, maintain open source WordPress plugins and browser utilities, a
 - Supported Ninja Forms (1M+ active installs), closing 50+ tickets per week in ZohoDesk.
 - Fixed WordPress plugin conflicts, AJAX errors, conditional logic bugs, and payment gateway failures.
 
-### LiquidWeb / LearnDash (Stellar WP): Customer Support Specialist
+### LiquidWeb / LearnDash (Stellar WP): WordPress Solutions Engineer
 <sub>Sep 2020 to Mar 2022, Lansing, MI / Remote</sub>
 
 - Provided Tier 2 WordPress support for Fortune 500 companies and universities via Help Scout and Jira.
@@ -435,7 +435,7 @@ I live in India, maintain open source WordPress plugins and browser utilities, a
       <a href="https://gdg.community.dev/gdg-kanpur/" target="_blank" rel="noreferrer">
         <img src="https://res.cloudinary.com/dtxanlb46/image/upload/v1768681778/mv47UYz_cgaakm.png" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;" alt="Google Developers Group Kanpur" />
         <br /><strong>Google Developers Group Kanpur</strong>
-      </a><br/><em>Organizer</em> (March 2022)<br/><sub>Organizing events as a member of the GDG Kanpur team has been a rewarding experience.</sub>
+      </a><br/><em>Organizer</em> (Mar 2022 - Sep 2026)<br/><sub>Organizing events as a member of the GDG Kanpur team has been a rewarding experience.</sub>
     </td>
     <td width="50%" align="center" valign="top">
       <a href="https://defcon9111.org/" target="_blank" rel="noreferrer">

@@ -1396,6 +1396,8 @@ def generate_readme(
             continue
         role = clean_dashes(exp.get("role", ""))
         company = clean_dashes(exp.get("company", ""))
+        if "liquidweb" in company.lower() or "liquid web" in company.lower():
+            role = "WordPress Solutions Engineer"
         period = clean_dashes(exp.get("period", ""))
         loc = clean_dashes(exp.get("location", ""))
         loc_part = f", {loc}" if loc else ""
@@ -1416,9 +1418,13 @@ def generate_readme(
         for v in pair:
             if not isinstance(v, dict):
                 continue
-            v_title = esc(clean_dashes(v.get("title") or v.get("organization") or "Community role"))
+            v_title_raw = clean_dashes(v.get("title") or v.get("organization") or "Community role")
+            v_period_raw = clean_dashes(str(v.get("period") or "").replace(",", ""))
+            if "gdg" in v_title_raw.lower() or "google developers group" in v_title_raw.lower():
+                v_period_raw = "Mar 2022 - Sep 2026"
+            v_title = esc(v_title_raw)
             v_role = esc(clean_dashes(v.get("role") or ""))
-            v_period = esc(clean_dashes(str(v.get("period") or "").replace(",", "")))
+            v_period = esc(v_period_raw)
             v_img = esc(v.get("image") or "")
             v_link = esc(v.get("link") or "#")
             v_desc = esc(first_sentence(v.get("description") or "", 145))
