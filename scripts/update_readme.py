@@ -19,6 +19,7 @@ import base64
 import html
 import io
 import json
+import random
 import re
 import sys
 import textwrap
@@ -733,8 +734,9 @@ def generate_banner_svg(
             )
         return clips, "\n        ".join(cards)
 
-    clips_s2, latest_projects_s2 = build_project_slide_cards(projects[:4], 0)
-    clips_s3, latest_projects_s3 = build_project_slide_cards(projects[4:8], 4)
+    featured_projects = random.sample(projects, min(8, len(projects)))
+    clips_s2, latest_projects_s2 = build_project_slide_cards(featured_projects[:4], 0)
+    clips_s3, latest_projects_s3 = build_project_slide_cards(featured_projects[4:8], 4)
     proj_clips_svg = "\n    ".join(clips_s2 + clips_s3)
 
     # Social icons in header (bigger 44x44 for 16:9 readability)
@@ -752,35 +754,7 @@ def generate_banner_svg(
         for i, (k, u, lbl, col) in enumerate(header_socials)
     )
 
-    # Build clickable colored marquee items with exact pixel-matched seamless loop!
-    mq_palette = [
-        THEME["orange"],
-        THEME["amber"],
-        THEME["coral"],
-        THEME["pink"],
-        THEME["purple"],
-        THEME["indigo"],
-        THEME["blue"],
-        THEME["teal"],
-        THEME["green"],
-    ]
-    mq_base = projects[:10]
-    mq_sep = "\u00a0\u00a0|\u00a0\u00a0"
-    mq_parts: list[str] = []
-    mq_chars = 0
-    for idx, p in enumerate(mq_base):
-        col = mq_palette[idx % len(mq_palette)]
-        p_link = esc(p["link"] or website_url)
-        p_name = p["name"]
-        mq_parts.append(f'<a href="{p_link}" target="_blank" class="mq-link"><tspan fill="{col}">{esc(p_name)}</tspan></a>')
-        mq_parts.append(f'<tspan fill="#334155">{mq_sep}</tspan>')
-        mq_chars += len(p_name) + len(mq_sep)
-    marquee_copy_svg = "".join(mq_parts)
-    # Exact monospace char width at font-size 16 (matching typewriter ratio 10.22 / 17 * 16 = 9.62)
-    mq_loop_px = round(mq_chars * 9.62, 1)
-    mq_dur_s = max(24, round(mq_loop_px / 68))
-    mq_x2 = round(68 + mq_loop_px, 1)
-    matrix_rain_header = build_matrix_rain(1280, 720, columns=26, seed_offset=2)
+    matrix_rain_header = build_matrix_rain(1280, 628, columns=26, seed_offset=2)
 
     bg = THEME["bg"]
     surf = THEME["surface"]
@@ -794,16 +768,15 @@ def generate_banner_svg(
     c_blue = THEME["blue"]
     c_green = THEME["green"]
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" width="100%" role="img" aria-label="{esc(name)}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 628" width="100%" role="img" aria-label="{esc(name)}">
   <title>{esc(name)}</title>
   <desc>{esc(raw_bio)}</desc>
   <defs>
-    <clipPath id="outerClip"><rect x="0" y="0" width="1280" height="720" rx="24"/></clipPath>
+    <clipPath id="outerClip"><rect x="0" y="0" width="1280" height="628" rx="24"/></clipPath>
     <clipPath id="spriteClip"><rect x="46" y="100" width="392" height="420" rx="26"/></clipPath>
     <clipPath id="wristClip"><rect x="46" y="100" width="392" height="{wrist_y - 100:.0f}"/></clipPath>
     <clipPath id="htLogoClip"><circle cx="22" cy="22" r="19"/></clipPath>
-    <clipPath id="tickerClip"><rect x="46" y="628" width="1188" height="52" rx="14"/></clipPath>
-    <clipPath id="panelClip"><rect x="458" y="42" width="790" height="560"/></clipPath>
+    <clipPath id="panelClip"><rect x="458" y="42" width="790" height="550"/></clipPath>
     {proj_clips_svg}
     {tw_clips_svg}
 
@@ -844,10 +817,6 @@ def generate_banner_svg(
         0%, 42%, 47%, 90%, 95%, 100% {{ opacity: 0; }}
         43.5%, 45.5%, 91.5%, 93.5% {{ opacity: 1; }}
       }}
-      @keyframes marquee {{
-        0% {{ transform: translateX(0px); }}
-        100% {{ transform: translateX(-{mq_loop_px:.1f}px); }}
-      }}
       @keyframes blinkCursor {{
         0%, 49% {{ opacity: 1; }}
         50%, 100% {{ opacity: 0; }}
@@ -860,7 +829,7 @@ def generate_banner_svg(
         0% {{ transform: translateY(-220px); opacity: 0; }}
         15% {{ opacity: 1; }}
         85% {{ opacity: 1; }}
-        100% {{ transform: translateY(740px); opacity: 0; }}
+        100% {{ transform: translateY(650px); opacity: 0; }}
       }}
       /* True horizontal SLIDE carousel transitions (no fade!) */
       @keyframes slide1 {{
@@ -908,7 +877,7 @@ def generate_banner_svg(
 
       /* After-Effects-style Trim Path motion graphics */
       @keyframes trimOuter {{
-        from {{ stroke-dashoffset: 4000; }}
+        from {{ stroke-dashoffset: 3800; }}
         to {{ stroke-dashoffset: 0; }}
       }}
       @keyframes trimPortrait {{
@@ -925,7 +894,7 @@ def generate_banner_svg(
         50% {{ stroke-dashoffset: 0; }}
       }}
 
-      .trim-outer {{ stroke-dasharray: 460 3540; animation: trimOuter 10s linear infinite; }}
+      .trim-outer {{ stroke-dasharray: 460 3340; animation: trimOuter 10s linear infinite; }}
       .trim-portrait {{ stroke-dasharray: 220 1400; animation: trimPortrait 6.5s linear infinite; }}
       .trim-trace {{ stroke-dasharray: 44 176; animation: trimTrace 4.2s linear infinite; }}
       .trim-tri {{ stroke-dasharray: 180 440; animation: trimTri 9s ease-in-out infinite; }}
@@ -949,12 +918,6 @@ def generate_banner_svg(
       .sprite-float {{ animation: spriteIdle 2.2s steps(2, end) infinite; }}
       .wave-arm {{ transform-origin: 0px 0px; animation: waveHand 1.6s ease-in-out infinite; }}
       .blink-overlay {{ animation: blinkBoth 5.8s steps(1) infinite; }}
-      .ticker-track {{ animation: marquee {mq_dur_s}s linear infinite; }}
-      .ticker-box:hover .ticker-track {{ animation-play-state: paused; }}
-      .ticker-box:hover .ticker-border {{ stroke: {c_green}; stroke-width: 1.5; }}
-      .mq-link {{ cursor: pointer; transition: fill 0.18s ease, filter 0.18s ease; }}
-      .mq-link:hover {{ text-decoration: underline; }}
-      .mq-link:hover tspan {{ fill: {c_green} !important; }}
       .eq1 {{ transform-origin: 0px 28px; animation: eqA 1.8s steps(3) infinite; }}
       .eq2 {{ transform-origin: 0px 28px; animation: eqB 2.1s steps(3) infinite; }}
       .eq3 {{ transform-origin: 0px 28px; animation: eqC 1.6s steps(3) infinite; }}
@@ -983,8 +946,8 @@ def generate_banner_svg(
   </defs>
 
   <g clip-path="url(#outerClip)">
-    <rect width="1280" height="720" fill="{bg}"/>
-    <rect width="1280" height="720" fill="url(#grid)"/>
+    <rect width="1280" height="628" fill="{bg}"/>
+    <rect width="1280" height="628" fill="url(#grid)"/>
 
     <!-- Subtle Matrix falling code rain -->
     <g pointer-events="none">
@@ -1038,7 +1001,7 @@ def generate_banner_svg(
       <text x="184" y="558" text-anchor="start" class="mono" font-size="16" font-weight="700" fill="{muted}">@{esc(login)}</text>
     </g>
 
-    <line x1="454" y1="84" x2="454" y2="594" stroke="{bdr}" stroke-width="1"/>
+    <line x1="454" y1="84" x2="454" y2="572" stroke="{bdr}" stroke-width="1"/>
 
     <!-- Right: Clipped Multi-Slide Pure-SVG Carousel (16:9 large readable type!) -->
     <g id="content" clip-path="url(#panelClip)">
@@ -1142,10 +1105,6 @@ def generate_banner_svg(
         <text x="472" y="182" class="sans" font-size="17.5" fill="{muted}">Recent builds, web apps, plugins, and open source utilities.</text>
 
         {latest_projects_s2}
-
-        <a href="{esc(website_url)}/projects" target="_blank">
-          <text x="472" y="576" class="mono" font-size="15.5" fill="{c_blue}" text-decoration="underline">{len(projects)} total projects   |   Explore more at {esc(website_label)}/projects</text>
-        </a>
       </g>
 
       <!-- ==================== SLIDE 3: MORE PROJECTS (5-8) ==================== -->
@@ -1155,10 +1114,6 @@ def generate_banner_svg(
         <text x="472" y="182" class="sans" font-size="17.5" fill="{muted}">Extensions, themes, tools, and creative web experiments.</text>
 
         {latest_projects_s3}
-
-        <a href="{esc(website_url)}/projects" target="_blank">
-          <text x="472" y="576" class="mono" font-size="15.5" fill="{THEME['teal']}" text-decoration="underline">Browse full gallery at {esc(website_label)}/projects</text>
-        </a>
       </g>
 
       <!-- Clickable slide indicator pills -->
@@ -1184,18 +1139,8 @@ def generate_banner_svg(
       </g>
     </g>
 
-    <g class="ticker-box">
-      <rect class="ticker-border" x="46" y="628" width="1188" height="52" rx="14" fill="{surf}" stroke="{bdr}" stroke-width="1.2"/>
-      <g clip-path="url(#tickerClip)">
-        <g class="ticker-track">
-          <text x="68" y="660" class="mono" font-size="16" font-weight="600">{marquee_copy_svg}</text>
-          <text x="{mq_x2:.1f}" y="660" class="mono" font-size="16" font-weight="600">{marquee_copy_svg}</text>
-        </g>
-      </g>
-    </g>
-
-    <rect x="1" y="1" width="1278" height="718" rx="24" fill="none" stroke="{bdr}" stroke-width="1.5"/>
-    <rect class="trim-outer" x="1" y="1" width="1278" height="718" rx="24" fill="none" stroke="url(#accentBar)" stroke-width="2.8" pointer-events="none"/>
+    <rect x="1" y="1" width="1278" height="626" rx="24" fill="none" stroke="{bdr}" stroke-width="1.5"/>
+    <rect class="trim-outer" x="1" y="1" width="1278" height="626" rx="24" fill="none" stroke="url(#accentBar)" stroke-width="2.8" pointer-events="none"/>
   </g>
 </svg>
 '''
