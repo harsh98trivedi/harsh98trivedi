@@ -15,7 +15,7 @@
 
 <p align="center">
   <a href="https://harshtrivedi.in" target="_blank" rel="noreferrer">
-    <img src="./assets/banner.svg" width="100%" alt="Harsh Trivedi" />
+    <img src="https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/banner.svg?v=c3846f42" width="100%" alt="Harsh Trivedi" />
   </a>
 </p>
 
@@ -495,6 +495,6 @@ I live in India, maintain open source WordPress plugins and browser utilities, a
 
 <p align="center">
   <a href="https://harshtrivedi.in" target="_blank" rel="noreferrer">
-    <img src="./assets/footer-cover.svg" width="100%" alt="Harsh Trivedi" />
+    <img src="https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/footer-cover.svg?v=1419d2f9" width="100%" alt="Harsh Trivedi" />
   </a>
 </p>

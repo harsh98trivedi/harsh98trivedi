@@ -16,6 +16,7 @@ and custom badge SVGs from:
 from __future__ import annotations
 
 import base64
+import hashlib
 import html
 import io
 import json
@@ -1444,6 +1445,11 @@ def generate_readme(
     ]
     certifications_md = "\n".join(cert_rows)
 
+    banner_ver = hashlib.sha1(BANNER_PATH.read_bytes()).hexdigest()[:8] if BANNER_PATH.exists() else "1"
+    footer_ver = hashlib.sha1(FOOTER_PATH.read_bytes()).hexdigest()[:8] if FOOTER_PATH.exists() else "1"
+    banner_src = f"https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/banner.svg?v={banner_ver}"
+    footer_src = f"https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/footer-cover.svg?v={footer_ver}"
+
     readme = f"""<div itemscope itemtype="https://schema.org/Person">
   <meta itemprop="name" content="{esc(name)}" />
   <meta itemprop="jobTitle" content="{esc(title)}" />
@@ -1461,7 +1467,7 @@ def generate_readme(
 
 <p align="center">
   <a href="{esc(website)}" target="_blank" rel="noreferrer">
-    <img src="./assets/banner.svg" width="100%" alt="{esc(name)}" />
+    <img src="{banner_src}" width="100%" alt="{esc(name)}" />
   </a>
 </p>
 
@@ -1575,7 +1581,7 @@ I live in {location}, maintain open source WordPress plugins and browser utiliti
 
 <p align="center">
   <a href="{esc(website)}" target="_blank" rel="noreferrer">
-    <img src="./assets/footer-cover.svg" width="100%" alt="{esc(name)}" />
+    <img src="{footer_src}" width="100%" alt="{esc(name)}" />
   </a>
 </p>
 """
