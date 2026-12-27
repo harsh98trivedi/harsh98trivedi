@@ -217,10 +217,10 @@ def sprite_namaste_to_svg(path: Path, origin_x: float, origin_y: float, pixel_si
                 if f"#{nr:02x}{ng:02x}{nb:02x}" != col:
                     break
                 x += 1
-            rw = (x - start + 1) * pixel_size
+            rw = (x - start + 1) * pixel_size + 0.35
             rx = origin_x + start * pixel_size
             ry = origin_y + y * pixel_size
-            rects.append(f'<rect x="{rx:.0f}" y="{ry:.0f}" width="{rw:.0f}" height="{pixel_size:.0f}" fill="{col}"/>')
+            rects.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{pixel_size + 0.35:.1f}" fill="{col}"/>')
             x += 1
     return "\n          ".join(rects)
 
@@ -388,8 +388,8 @@ def sprite_wave_split_svg(path: Path, origin_x: float, origin_y: float, pixel_si
                     break
                 x += 1
             base_rects.append(
-                f'<rect x="{origin_x + start * pixel_size:.0f}" y="{origin_y + y * pixel_size:.0f}" '
-                f'width="{(x - start + 1) * pixel_size:.0f}" height="{pixel_size:.0f}" fill="{col}"/>'
+                f'<rect x="{origin_x + start * pixel_size:.1f}" y="{origin_y + y * pixel_size:.1f}" '
+                f'width="{(x - start + 1) * pixel_size + 0.35:.1f}" height="{pixel_size + 0.35:.1f}" fill="{col}"/>'
             )
             x += 1
 
@@ -409,8 +409,8 @@ def sprite_wave_split_svg(path: Path, origin_x: float, origin_y: float, pixel_si
                     break
                 x += 1
             hand_rects.append(
-                f'<rect x="{(start - wrist_gx) * pixel_size:.0f}" y="{(y - wrist_gy) * pixel_size:.0f}" '
-                f'width="{(x - start + 1) * pixel_size:.0f}" height="{pixel_size:.0f}" fill="{col}"/>'
+                f'<rect x="{(start - wrist_gx) * pixel_size:.1f}" y="{(y - wrist_gy) * pixel_size:.1f}" '
+                f'width="{(x - start + 1) * pixel_size + 0.35:.1f}" height="{pixel_size + 0.35:.1f}" fill="{col}"/>'
             )
             x += 1
 
@@ -604,61 +604,71 @@ def generate_banner_svg(
     raw_bio = clean_dashes(re.sub(r"\s+", " ", str(gh.get("bio") or "").replace("\r", " ").replace("\n", " ")).strip())
     if not raw_bio:
         raw_bio = "Technical Support Engineer and open source contributor. Builds web apps, WordPress plugins, and browser extensions."
-    bio_lines = textwrap.wrap(raw_bio, width=74)
+    bio_lines = textwrap.wrap(raw_bio, width=62)
     bio_l1 = bio_lines[0] if bio_lines else ""
     bio_l2 = " ".join(bio_lines[1:]) if len(bio_lines) > 1 else ""
 
-    # Pure SVG 64-bit Namaste + Waving transition sprites (112x120 px * 3 = exact 336x360)
-    # Both have pure flat backgrounds completely removed so the SVG geometric backdrop shows cleanly!
-    px = 3
-    ox, oy = 56, 64
+    # Pure SVG 64-bit Namaste + Waving transition sprites (112x120 px * 3.5 = exact 392x420 for 16:9!)
+    px = 3.5
+    ox, oy = 46, 100
     sprite_namaste_rects = sprite_namaste_to_svg(SPRITE_64_PATH, origin_x=ox, origin_y=oy, pixel_size=px)
     if SPRITE_WAVE_PATH.exists():
         sprite_wave_body, sprite_wave_hand, wrist_x, wrist_y = sprite_wave_split_svg(SPRITE_WAVE_PATH, origin_x=ox, origin_y=oy, pixel_size=px)
     else:
         sprite_wave_body, sprite_wave_hand, wrist_x, wrist_y = "", "", ox, oy
 
-    # Pixel-exact natural both-eyes blink coords (aligned to 112x120 grid)
-    lx, ly, eye_w, eye_h = ox + 45 * px, oy + 37 * px, 8 * px, 9
+    # Pixel-exact natural both-eyes blink coords (aligned to 112x120 grid at px=3.5)
+    lx, ly, eye_w, eye_h = ox + 45 * px, oy + 37 * px, 8 * px, 11
     rx = ox + 60 * px
 
-    # Realistic monospace typewriter lines (exact char_w = 7.82px at font-size 13px)
+    # Realistic monospace typewriter lines (exact char_w = 10.22px at font-size 17px)
     tw_lines = [
         ("building web apps & WordPress plugins", THEME["green"]),
         ("tinkering with ESP32 & Raspberry Pi", THEME["blue"]),
         ("designing in Figma, Ps & Illustrator", THEME["coral"]),
         ("writing guides on techetarian.com", THEME["purple"]),
     ]
-    tw_char_w = 7.82
-    tw_x0 = 476.0
-    tw_widths = [round(len(t) * tw_char_w + 2, 1) for t, _ in tw_lines]
-    tw_clips_svg = "\n    ".join(
-        f'<clipPath id="typeClip{i + 1}"><rect x="{tw_x0:.0f}" y="336" width="0" height="28">'
-        f'<animate attributeName="width" values="{";".join("0" if j < i else (f"{w}" if j == i else "0") for j in range(4))};0" '
-        f'dur="16s" repeatCount="indefinite" '
-        f'keyTimes="{";".join(f"{t:.3f}" for t in ([0, 0.25, 0.50, 0.75, 1.0]))}"/></rect></clipPath>'
-        for i, w in enumerate(tw_widths)
-    )
-    # Build exact per-line stepped typewriter clipPaths + single cursor synced to width
+    tw_char_w = 10.22
+    tw_x0 = 516.0
+    tw_widths = [round(len(t) * tw_char_w + 3, 1) for t, _ in tw_lines]
     tw_clips_svg = (
-        f'<clipPath id="typeClip1"><rect x="476" y="336" width="0" height="28">'
+        f'<clipPath id="typeClip1"><rect x="{tw_x0:.0f}" y="410" width="0" height="34">'
         f'<animate attributeName="width" values="0;{tw_widths[0]};{tw_widths[0]};0;0" keyTimes="0;0.13;0.21;0.25;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>\n    '
-        f'<clipPath id="typeClip2"><rect x="476" y="336" width="0" height="28">'
+        f'<clipPath id="typeClip2"><rect x="{tw_x0:.0f}" y="410" width="0" height="34">'
         f'<animate attributeName="width" values="0;0;{tw_widths[1]};{tw_widths[1]};0;0" keyTimes="0;0.25;0.38;0.46;0.50;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>\n    '
-        f'<clipPath id="typeClip3"><rect x="476" y="336" width="0" height="28">'
+        f'<clipPath id="typeClip3"><rect x="{tw_x0:.0f}" y="410" width="0" height="34">'
         f'<animate attributeName="width" values="0;0;{tw_widths[2]};{tw_widths[2]};0;0" keyTimes="0;0.50;0.63;0.71;0.75;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>\n    '
-        f'<clipPath id="typeClip4"><rect x="476" y="336" width="0" height="28">'
+        f'<clipPath id="typeClip4"><rect x="{tw_x0:.0f}" y="410" width="0" height="34">'
         f'<animate attributeName="width" values="0;0;{tw_widths[3]};{tw_widths[3]};0" keyTimes="0;0.75;0.88;0.96;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>'
     )
     tw_cursor_values = (
-        f"476;{476 + tw_widths[0]:.1f};{476 + tw_widths[0]:.1f};476;"
-        f"476;{476 + tw_widths[1]:.1f};{476 + tw_widths[1]:.1f};476;"
-        f"476;{476 + tw_widths[2]:.1f};{476 + tw_widths[2]:.1f};476;"
-        f"476;{476 + tw_widths[3]:.1f};{476 + tw_widths[3]:.1f};476"
+        f"{tw_x0:.0f};{tw_x0 + tw_widths[0]:.1f};{tw_x0 + tw_widths[0]:.1f};{tw_x0:.0f};"
+        f"{tw_x0:.0f};{tw_x0 + tw_widths[1]:.1f};{tw_x0 + tw_widths[1]:.1f};{tw_x0:.0f};"
+        f"{tw_x0:.0f};{tw_x0 + tw_widths[2]:.1f};{tw_x0 + tw_widths[2]:.1f};{tw_x0:.0f};"
+        f"{tw_x0:.0f};{tw_x0 + tw_widths[3]:.1f};{tw_x0 + tw_widths[3]:.1f};{tw_x0:.0f}"
     )
     tw_cursor_keys = "0;0.13;0.21;0.25;0.25;0.38;0.46;0.50;0.50;0.63;0.71;0.75;0.75;0.88;0.96;1"
 
     # Build dynamic Project Gallery Slides (Slide 2: projects 1-4, Slide 3: projects 5-8)
+    def tidy_clip(text: str, width: int, max_lines: int) -> list[str]:
+        raw = clean_dashes(re.sub(r"\s+", " ", (text or "").strip()))
+        if not raw:
+            return []
+        wrapped = textwrap.wrap(raw, width=width, break_long_words=True, break_on_hyphens=False)
+        if len(wrapped) <= max_lines:
+            lines = wrapped
+            if lines and lines[-1].endswith((",", ";", ":")):
+                lines[-1] = lines[-1].rstrip(",;: ") + "..."
+            return lines
+        lines = wrapped[:max_lines]
+        last = lines[-1].rstrip(".,;: ")
+        dangling = {"a", "an", "the", "and", "or", "but", "for", "of", "to", "in", "on", "at", "by", "with", "that", "which", "is", "are", "as", "from", "its"}
+        words = last.split()
+        while len(words) > 1 and words[-1].lower().strip(".,;:") in dangling:
+            words.pop()
+        lines[-1] = " ".join(words).rstrip(".,;: ") + "..."
+        return lines
+
     def build_project_slide_cards(proj_slice: list[dict], slide_offset: int) -> tuple[list[str], str]:
         accents = [
             THEME["orange"], THEME["teal"], THEME["pink"], THEME["indigo"],
@@ -670,33 +680,55 @@ def generate_banner_svg(
             g_idx = slide_offset + i
             col_i = i % 2
             row_i = i // 2
-            cx = 436 + col_i * 396
-            cy = 166 + row_i * 124
+            cx = 472 + col_i * 388
+            cy = 200 + row_i * 170
             accent = accents[g_idx % len(accents)]
-            p_name = p["name"][:26]
             p_link = p["link"] or website_url
-            p_desc = first_sentence(p["description"] or "", 64)
-            desc_lines = textwrap.wrap(p_desc, width=26)[:2]
-            dl1 = desc_lines[0] if desc_lines else ""
-            dl2 = desc_lines[1] if len(desc_lines) > 1 else ""
-            thumb_uri = fetch_image_data_uri(p["image"], size=(240, 120), quality=82) if p.get("image") else ""
+
+            title_lines = textwrap.wrap(clean_dashes(p["name"]).strip(), width=21, break_long_words=False)[:2]
+            if len(title_lines) == 2 and len(" ".join(title_lines)) < len(clean_dashes(p["name"]).strip()):
+                title_lines[1] = title_lines[1].rstrip(".,;: ") + "..."
+
+            p_desc = first_sentence(p["description"] or "", 110)
+            max_desc_lines = 3 if len(title_lines) == 1 else 2
+            desc_lines = tidy_clip(p_desc, width=27, max_lines=max_desc_lines)
+
+            if len(title_lines) == 1:
+                title_svg = f'<text x="156" y="54" class="sans" font-size="14.5" font-weight="700" fill="{THEME["ink"]}">{esc(title_lines[0])}</text>'
+                desc_y0 = 80
+            else:
+                title_svg = (
+                    f'<text x="156" y="50" class="sans" font-size="14.5" font-weight="700" fill="{THEME["ink"]}">{esc(title_lines[0])}</text>'
+                    f'<text x="156" y="69" class="sans" font-size="14.5" font-weight="700" fill="{THEME["ink"]}">{esc(title_lines[1])}</text>'
+                )
+                desc_y0 = 96
+
+            desc_svg = "".join(
+                f'<text x="156" y="{desc_y0 + li * 19}" class="sans" font-size="12.5" fill="{THEME["muted"]}">{esc(dl)}</text>'
+                for li, dl in enumerate(desc_lines)
+            )
+
+            thumb_uri = fetch_image_data_uri(p["image"], size=(264, 200), quality=82) if p.get("image") else ""
             clip_id = f"pthumb{g_idx}"
-            clips.append(f'<clipPath id="{clip_id}"><rect x="10" y="18" width="144" height="72" rx="8"/></clipPath>')
+            card_clip_id = f"pcard{g_idx}"
+            clips.append(f'<clipPath id="{card_clip_id}"><rect x="1" y="1" width="370" height="150" rx="15"/></clipPath>')
+            clips.append(f'<clipPath id="{clip_id}"><rect x="12" y="26" width="132" height="100" rx="10"/></clipPath>')
             thumb_svg = (
-                f'<image href="{thumb_uri}" x="10" y="18" width="144" height="72" preserveAspectRatio="xMidYMid slice" clip-path="url(#{clip_id})"/>'
+                f'<image href="{thumb_uri}" x="12" y="26" width="132" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#{clip_id})"/>'
                 if thumb_uri
-                else f'<rect x="10" y="18" width="144" height="72" rx="8" fill="{THEME["bg"]}"/>'
+                else f'<rect x="12" y="26" width="132" height="100" rx="10" fill="{THEME["bg"]}"/>'
             )
             cards.append(
                 f'<a href="{esc(p_link)}" target="_blank">'
                 f'<g transform="translate({cx}, {cy})">'
                 f'<g class="action-btn">'
-                f'<rect width="380" height="108" rx="14" fill="{THEME["surface"]}" stroke="{accent}" stroke-opacity="0.7" stroke-width="1.4"/>'
+                f'<rect width="372" height="152" rx="16" fill="{THEME["surface"]}" stroke="{accent}" stroke-opacity="0.72" stroke-width="1.6"/>'
+                f'<g clip-path="url(#{card_clip_id})">'
                 f'{thumb_svg}'
-                f'<rect x="166" y="19" width="24" height="3.5" rx="1.75" fill="{accent}"/>'
-                f'<text x="166" y="42" class="sans" font-size="14.5" font-weight="700" fill="{THEME["ink"]}">{esc(p_name)}</text>'
-                f'<text x="166" y="64" class="sans" font-size="11" fill="{THEME["muted"]}">{esc(dl1)}</text>'
-                f'<text x="166" y="80" class="sans" font-size="11" fill="{THEME["muted"]}">{esc(dl2)}</text>'
+                f'<rect x="156" y="26" width="28" height="4" rx="2" fill="{accent}"/>'
+                f'{title_svg}'
+                f'{desc_svg}'
+                f'</g>'
                 f'</g></g></a>'
             )
         return clips, "\n        ".join(cards)
@@ -705,7 +737,7 @@ def generate_banner_svg(
     clips_s3, latest_projects_s3 = build_project_slide_cards(projects[4:8], 4)
     proj_clips_svg = "\n    ".join(clips_s2 + clips_s3)
 
-    # Social icons in header (NO GitHub, NO Figma!)
+    # Social icons in header (bigger 44x44 for 16:9 readability)
     header_socials = [
         ("linkedin", linkedin_url, "LinkedIn", THEME["blue"]),
         ("x", x_url, "X", THEME["ink"]),
@@ -716,7 +748,7 @@ def generate_banner_svg(
         ("mail", f"mailto:{email}", "Email", THEME["blue"]),
     ]
     social_svg = "\n        ".join(
-        render_social_icon_btn(436 + i * 46, 378, u, k, lbl, col, size=36)
+        render_social_icon_btn(472 + i * 54, 466, u, k, lbl, col, size=44)
         for i, (k, u, lbl, col) in enumerate(header_socials)
     )
 
@@ -742,7 +774,7 @@ def generate_banner_svg(
         if idx < len(mq_items) - 1:
             mq_parts.append(f'<tspan fill="#334155">   |   </tspan>')
     marquee_svg = "".join(mq_parts)
-    matrix_rain_header = build_matrix_rain(1260, 540, columns=26, seed_offset=2)
+    matrix_rain_header = build_matrix_rain(1280, 720, columns=26, seed_offset=2)
 
     bg = THEME["bg"]
     surf = THEME["surface"]
@@ -756,16 +788,16 @@ def generate_banner_svg(
     c_blue = THEME["blue"]
     c_green = THEME["green"]
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1260 540" width="100%" role="img" aria-label="{esc(name)}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" width="100%" role="img" aria-label="{esc(name)}">
   <title>{esc(name)}</title>
   <desc>{esc(raw_bio)}</desc>
   <defs>
-    <clipPath id="outerClip"><rect x="0" y="0" width="1260" height="540" rx="20"/></clipPath>
-    <clipPath id="spriteClip"><rect x="56" y="64" width="336" height="360" rx="22"/></clipPath>
-    <clipPath id="wristClip"><rect x="56" y="64" width="336" height="{wrist_y - 64:.0f}"/></clipPath>
+    <clipPath id="outerClip"><rect x="0" y="0" width="1280" height="720" rx="24"/></clipPath>
+    <clipPath id="spriteClip"><rect x="46" y="100" width="392" height="420" rx="26"/></clipPath>
+    <clipPath id="wristClip"><rect x="46" y="100" width="392" height="{wrist_y - 100:.0f}"/></clipPath>
     <clipPath id="htLogoClip"><circle cx="22" cy="22" r="19"/></clipPath>
-    <clipPath id="tickerClip"><rect x="44" y="476" width="1172" height="36" rx="10"/></clipPath>
-    <clipPath id="panelClip"><rect x="418" y="40" width="820" height="422"/></clipPath>
+    <clipPath id="tickerClip"><rect x="46" y="628" width="1188" height="52" rx="14"/></clipPath>
+    <clipPath id="panelClip"><rect x="458" y="42" width="790" height="560"/></clipPath>
     {proj_clips_svg}
     {tw_clips_svg}
 
@@ -822,7 +854,7 @@ def generate_banner_svg(
         0% {{ transform: translateY(-220px); opacity: 0; }}
         15% {{ opacity: 1; }}
         85% {{ opacity: 1; }}
-        100% {{ transform: translateY(560px); opacity: 0; }}
+        100% {{ transform: translateY(740px); opacity: 0; }}
       }}
       /* True horizontal SLIDE carousel transitions (no fade!) */
       @keyframes slide1 {{
@@ -870,11 +902,11 @@ def generate_banner_svg(
 
       /* After-Effects-style Trim Path motion graphics */
       @keyframes trimOuter {{
-        from {{ stroke-dashoffset: 3600; }}
+        from {{ stroke-dashoffset: 4000; }}
         to {{ stroke-dashoffset: 0; }}
       }}
       @keyframes trimPortrait {{
-        from {{ stroke-dashoffset: 1360; }}
+        from {{ stroke-dashoffset: 1620; }}
         to {{ stroke-dashoffset: 0; }}
       }}
       @keyframes trimTrace {{
@@ -887,8 +919,8 @@ def generate_banner_svg(
         50% {{ stroke-dashoffset: 0; }}
       }}
 
-      .trim-outer {{ stroke-dasharray: 420 3180; animation: trimOuter 10s linear infinite; }}
-      .trim-portrait {{ stroke-dasharray: 180 1180; animation: trimPortrait 6.5s linear infinite; }}
+      .trim-outer {{ stroke-dasharray: 460 3540; animation: trimOuter 10s linear infinite; }}
+      .trim-portrait {{ stroke-dasharray: 220 1400; animation: trimPortrait 6.5s linear infinite; }}
       .trim-trace {{ stroke-dasharray: 44 176; animation: trimTrace 4.2s linear infinite; }}
       .trim-tri {{ stroke-dasharray: 180 440; animation: trimTri 9s ease-in-out infinite; }}
 
@@ -924,7 +956,7 @@ def generate_banner_svg(
       .eq5 {{ transform-origin: 0px 28px; animation: eqB 1.9s steps(3) infinite 0.1s; }}
 
       /* Hover rules ALWAYS on inner elements without transform attributes */
-      .sprite-card {{ transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 224px 244px; }}
+      .sprite-card {{ transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 242px 310px; }}
       .sprite-card:hover {{ transform: scale(1.02); }}
       .sprite-card:hover .sprite-frame {{ stroke: {c_blue}; stroke-width: 2.6; }}
 
@@ -945,20 +977,20 @@ def generate_banner_svg(
   </defs>
 
   <g clip-path="url(#outerClip)">
-    <rect width="1260" height="540" fill="{bg}"/>
-    <rect width="1260" height="540" fill="url(#grid)"/>
+    <rect width="1280" height="720" fill="{bg}"/>
+    <rect width="1280" height="720" fill="url(#grid)"/>
 
     <!-- Subtle Matrix falling code rain -->
     <g pointer-events="none">
       {matrix_rain_header}
     </g>
 
-    <rect x="0" y="0" width="1260" height="5" fill="url(#accentBar)"/>
+    <rect x="0" y="0" width="1280" height="6" fill="url(#accentBar)"/>
 
-    <!-- Left: Pure SVG 64-bit Character (clean solid #0d1424 backdrop, zero speckles) -->
+    <!-- Left: Pure SVG 64-bit Character (16:9 larger 392x420 frame) -->
     <g class="sprite-card">
       <g clip-path="url(#spriteClip)">
-        <rect x="56" y="64" width="336" height="360" fill="#0d1424"/>
+        <rect x="46" y="100" width="392" height="420" fill="#0d1424"/>
 
         <g class="sprite-float" shape-rendering="crispEdges">
           <!-- Frame A: Namaste (transparent bg removed) -->
@@ -988,79 +1020,78 @@ def generate_banner_svg(
         </g>
       </g>
 
-      <rect class="sprite-frame" x="56" y="64" width="336" height="360" rx="22" fill="none" stroke="{bdr}" stroke-width="2"/>
-      <rect class="trim-portrait" x="56" y="64" width="336" height="360" rx="22" fill="none" stroke="url(#accentBar)" stroke-width="2.4" pointer-events="none"/>
-      <!-- Pure-SVG HT logo cleanly paired with @handle below portrait (visible on all slides!) -->
+      <rect class="sprite-frame" x="46" y="100" width="392" height="420" rx="26" fill="none" stroke="{bdr}" stroke-width="2"/>
+      <rect class="trim-portrait" x="46" y="100" width="392" height="420" rx="26" fill="none" stroke="url(#accentBar)" stroke-width="2.6" pointer-events="none"/>
       <a href="{esc(website_url)}" target="_blank">
-        <g transform="translate(148, 432) scale(0.58)">
+        <g transform="translate(142, 536) scale(0.72)">
           <g class="ht-badge">
             {render_ht_logo_svg()}
           </g>
         </g>
       </a>
-      <text x="182" y="450" text-anchor="start" class="mono" font-size="11.5" font-weight="700" fill="{muted}">@{esc(login)}</text>
+      <text x="184" y="558" text-anchor="start" class="mono" font-size="16" font-weight="700" fill="{muted}">@{esc(login)}</text>
     </g>
 
-    <line x1="416" y1="64" x2="416" y2="452" stroke="{bdr}" stroke-width="1"/>
+    <line x1="454" y1="84" x2="454" y2="594" stroke="{bdr}" stroke-width="1"/>
 
-    <!-- Right: Clipped Multi-Slide Pure-SVG Carousel (21s loop, 3 sliding panels) -->
+    <!-- Right: Clipped Multi-Slide Pure-SVG Carousel (16:9 large readable type!) -->
     <g id="content" clip-path="url(#panelClip)">
       <!-- ==================== SLIDE 1: PROFILE & LIVE METRICS ==================== -->
       <g id="slide1" class="slide-1">
         <a href="{esc(website_url)}" target="_blank">
-          <text x="436" y="114" class="sans" font-size="60" font-weight="800" fill="{ink}" letter-spacing="-1.6">{esc(name)}</text>
+          <text x="472" y="142" class="sans" font-size="72" font-weight="800" fill="{ink}" letter-spacing="-2">Harsh Trivedi</text>
         </a>
 
-        <rect x="436" y="130" width="220" height="4" rx="2" fill="url(#accentBar)"/>
+        <rect x="472" y="162" width="264" height="5" rx="2.5" fill="url(#accentBar)"/>
 
-        <text x="436" y="164" class="sans" font-size="18.5" font-weight="600" fill="{c_coral}">{esc(tagline)}</text>
-        <text x="436" y="192" class="sans" font-size="13.5" fill="{muted}">{esc(bio_l1)}</text>
-        <text x="436" y="212" class="sans" font-size="13.5" fill="{muted}">{esc(bio_l2)}</text>
+        <text x="472" y="204" class="sans" font-size="24" font-weight="600" fill="{c_coral}">{esc(tagline)}</text>
+        <text x="472" y="242" class="sans" font-size="18" fill="{muted}">{esc(bio_l1)}</text>
+        <text x="472" y="268" class="sans" font-size="18" fill="{muted}">{esc(bio_l2)}</text>
 
-        <line x1="436" y1="238" x2="1212" y2="238" stroke="{bdr}" stroke-width="1"/>
-
-        <g class="metric-col">
-          <rect x="436" y="237" width="44" height="3" fill="{c_orange}"/>
-          <text x="436" y="266" class="sans" font-size="11" font-weight="700" fill="{muted}" letter-spacing="0.5">PUBLIC REPOS</text>
-          <text x="436" y="308" class="sans" font-size="38" font-weight="800" fill="{ink}">{public_repos}</text>
-        </g>
-
-        <line x1="628" y1="252" x2="628" y2="314" stroke="{bdr}" stroke-width="1"/>
+        <line x1="472" y1="296" x2="1232" y2="296" stroke="{bdr}" stroke-width="1"/>
 
         <g class="metric-col">
-          <rect x="650" y="237" width="44" height="3" fill="{c_purple}"/>
-          <text x="650" y="266" class="sans" font-size="11" font-weight="700" fill="{muted}" letter-spacing="0.5">FOLLOWERS</text>
-          <text x="650" y="308" class="sans" font-size="38" font-weight="800" fill="{ink}">{followers}</text>
+          <rect x="472" y="295" width="48" height="4" fill="{c_orange}"/>
+          <text x="472" y="330" class="sans" font-size="14" font-weight="700" fill="{muted}" letter-spacing="0.5">PUBLIC REPOS</text>
+          <text x="472" y="384" class="sans" font-size="52" font-weight="800" fill="{ink}">{public_repos}</text>
         </g>
 
-        <line x1="824" y1="252" x2="824" y2="314" stroke="{bdr}" stroke-width="1"/>
+        <line x1="660" y1="312" x2="660" y2="390" stroke="{bdr}" stroke-width="1"/>
 
         <g class="metric-col">
-          <rect x="846" y="237" width="44" height="3" fill="{c_blue}"/>
-          <text x="846" y="266" class="sans" font-size="11" font-weight="700" fill="{muted}" letter-spacing="0.5">FOLLOWING</text>
-          <text x="846" y="308" class="sans" font-size="38" font-weight="800" fill="{ink}">{following}</text>
+          <rect x="680" y="295" width="48" height="4" fill="{c_purple}"/>
+          <text x="680" y="330" class="sans" font-size="14" font-weight="700" fill="{muted}" letter-spacing="0.5">FOLLOWERS</text>
+          <text x="680" y="384" class="sans" font-size="52" font-weight="800" fill="{ink}">{followers}</text>
         </g>
 
-        <line x1="1018" y1="252" x2="1018" y2="314" stroke="{bdr}" stroke-width="1"/>
+        <line x1="850" y1="312" x2="850" y2="390" stroke="{bdr}" stroke-width="1"/>
+
+        <g class="metric-col">
+          <rect x="870" y="295" width="48" height="4" fill="{c_blue}"/>
+          <text x="870" y="330" class="sans" font-size="14" font-weight="700" fill="{muted}" letter-spacing="0.5">FOLLOWING</text>
+          <text x="870" y="384" class="sans" font-size="52" font-weight="800" fill="{ink}">{following}</text>
+        </g>
+
+        <line x1="1040" y1="312" x2="1040" y2="390" stroke="{bdr}" stroke-width="1"/>
 
         <a href="{esc(website_url)}/projects" target="_blank">
           <g class="metric-col">
-            <rect x="1040" y="237" width="44" height="3" fill="{c_green}"/>
-            <text x="1040" y="266" class="sans" font-size="11" font-weight="700" fill="{muted}" letter-spacing="0.5">PROJECTS</text>
-            <text x="1040" y="308" class="sans" font-size="38" font-weight="800" fill="{ink}">{len(projects)}</text>
+            <rect x="1060" y="295" width="48" height="4" fill="{c_green}"/>
+            <text x="1060" y="330" class="sans" font-size="14" font-weight="700" fill="{muted}" letter-spacing="0.5">PROJECTS</text>
+            <text x="1060" y="384" class="sans" font-size="52" font-weight="800" fill="{ink}">{len(projects)}</text>
           </g>
         </a>
 
-        <line x1="436" y1="328" x2="1212" y2="328" stroke="{bdr}" stroke-width="1"/>
+        <line x1="472" y1="406" x2="1232" y2="406" stroke="{bdr}" stroke-width="1"/>
 
-        <!-- Exact monospace synced typewriter animation -->
-        <g class="mono" font-size="13" font-weight="600">
-          <text x="436" y="355" fill="{c_blue}">&lt;/&gt;</text>
-          <text x="476" y="355" fill="{c_green}" clip-path="url(#typeClip1)">{esc(tw_lines[0][0])}</text>
-          <text x="476" y="355" fill="{c_blue}" clip-path="url(#typeClip2)">{esc(tw_lines[1][0])}</text>
-          <text x="476" y="355" fill="{c_coral}" clip-path="url(#typeClip3)">{esc(tw_lines[2][0])}</text>
-          <text x="476" y="355" fill="{c_purple}" clip-path="url(#typeClip4)">{esc(tw_lines[3][0])}</text>
-          <rect class="type-cursor" x="476" y="343" width="7" height="15" rx="1" fill="{c_orange}">
+        <!-- Exact monospace synced typewriter animation (bigger 17px!) -->
+        <g class="mono" font-size="17" font-weight="600">
+          <text x="472" y="438" fill="{c_blue}">&lt;/&gt;</text>
+          <text x="516" y="438" fill="{c_green}" clip-path="url(#typeClip1)">{esc(tw_lines[0][0])}</text>
+          <text x="516" y="438" fill="{c_blue}" clip-path="url(#typeClip2)">{esc(tw_lines[1][0])}</text>
+          <text x="516" y="438" fill="{c_coral}" clip-path="url(#typeClip3)">{esc(tw_lines[2][0])}</text>
+          <text x="516" y="438" fill="{c_purple}" clip-path="url(#typeClip4)">{esc(tw_lines[3][0])}</text>
+          <rect class="type-cursor" x="{tw_x0:.0f}" y="423" width="9" height="19" rx="1.5" fill="{c_orange}">
             <animate attributeName="x" values="{tw_cursor_values}" keyTimes="{tw_cursor_keys}" dur="16s" repeatCount="indefinite"/>
           </rect>
         </g>
@@ -1069,95 +1100,95 @@ def generate_banner_svg(
           {social_svg}
         </g>
 
-        <g class="sans" font-size="12" font-weight="700">
+        <g class="sans" font-size="15" font-weight="700">
           <a href="{esc(website_url)}" target="_blank">
-            <g transform="translate(868, 378)">
+            <g transform="translate(866, 466)">
               <g class="action-btn">
-                <rect width="166" height="36" rx="10" fill="{c_orange}"/>
-                <text x="83" y="22" text-anchor="middle" fill="#ffffff">{esc(website_label)}</text>
+                <rect width="176" height="44" rx="12" fill="{c_orange}"/>
+                <text x="88" y="28" text-anchor="middle" fill="#ffffff">{esc(website_label)}</text>
               </g>
             </g>
           </a>
           <a href="{esc(blog_url)}" target="_blank">
-            <g transform="translate(1046, 378)">
+            <g transform="translate(1056, 466)">
               <g class="action-btn">
-                <rect width="166" height="36" rx="10" fill="{c_green}"/>
-                <text x="83" y="22" text-anchor="middle" fill="{dink}">{esc(blog_label)}</text>
+                <rect width="176" height="44" rx="12" fill="{c_green}"/>
+                <text x="88" y="28" text-anchor="middle" fill="{dink}">{esc(blog_label)}</text>
               </g>
             </g>
           </a>
         </g>
 
-        <g transform="translate(436, 424)">
-          <rect class="eq1" x="0" y="0" width="6" height="28" fill="{c_orange}" shape-rendering="crispEdges"/>
-          <rect class="eq2" x="10" y="0" width="6" height="28" fill="{c_coral}" shape-rendering="crispEdges"/>
-          <rect class="eq3" x="20" y="0" width="6" height="28" fill="{c_purple}" shape-rendering="crispEdges"/>
-          <rect class="eq4" x="30" y="0" width="6" height="28" fill="{c_blue}" shape-rendering="crispEdges"/>
-          <rect class="eq5" x="40" y="0" width="6" height="28" fill="{c_green}" shape-rendering="crispEdges"/>
+        <g transform="translate(472, 534)">
+          <rect class="eq1" x="0" y="0" width="7" height="28" fill="{c_orange}" shape-rendering="crispEdges"/>
+          <rect class="eq2" x="12" y="0" width="7" height="28" fill="{c_coral}" shape-rendering="crispEdges"/>
+          <rect class="eq3" x="24" y="0" width="7" height="28" fill="{c_purple}" shape-rendering="crispEdges"/>
+          <rect class="eq4" x="36" y="0" width="7" height="28" fill="{c_blue}" shape-rendering="crispEdges"/>
+          <rect class="eq5" x="48" y="0" width="7" height="28" fill="{c_green}" shape-rendering="crispEdges"/>
         </g>
-        <text x="498" y="443" class="sans" font-size="13" fill="{muted}">Web apps, WordPress plugins, browser extensions, and design.</text>
+        <text x="544" y="555" class="sans" font-size="17" fill="{muted}">Web apps, WordPress plugins, browser extensions, and design.</text>
       </g>
 
       <!-- ==================== SLIDE 2: LATEST PROJECTS (1-4) ==================== -->
       <g id="slide2" class="slide-2">
-        <text x="436" y="106" class="sans" font-size="38" font-weight="800" fill="{ink}" letter-spacing="-1">Latest Projects</text>
-        <rect x="436" y="120" width="160" height="4" rx="2" fill="{c_blue}"/>
-        <text x="436" y="146" class="sans" font-size="13.5" fill="{muted}">Recent builds, web apps, plugins, and open source utilities.</text>
+        <text x="472" y="132" class="sans" font-size="48" font-weight="800" fill="{ink}" letter-spacing="-1.2">Latest Projects</text>
+        <rect x="472" y="148" width="190" height="5" rx="2.5" fill="{c_blue}"/>
+        <text x="472" y="182" class="sans" font-size="17.5" fill="{muted}">Recent builds, web apps, plugins, and open source utilities.</text>
 
         {latest_projects_s2}
 
         <a href="{esc(website_url)}/projects" target="_blank">
-          <text x="436" y="438" class="mono" font-size="11.5" fill="{c_blue}" text-decoration="underline">{len(projects)} total projects   |   Explore more at {esc(website_label)}/projects</text>
+          <text x="472" y="576" class="mono" font-size="15.5" fill="{c_blue}" text-decoration="underline">{len(projects)} total projects   |   Explore more at {esc(website_label)}/projects</text>
         </a>
       </g>
 
       <!-- ==================== SLIDE 3: MORE PROJECTS (5-8) ==================== -->
       <g id="slide3" class="slide-3">
-        <text x="436" y="106" class="sans" font-size="38" font-weight="800" fill="{ink}" letter-spacing="-1">More Projects</text>
-        <rect x="436" y="120" width="160" height="4" rx="2" fill="{THEME['teal']}"/>
-        <text x="436" y="146" class="sans" font-size="13.5" fill="{muted}">Extensions, themes, tools, and creative web experiments.</text>
+        <text x="472" y="132" class="sans" font-size="48" font-weight="800" fill="{ink}" letter-spacing="-1.2">More Projects</text>
+        <rect x="472" y="148" width="190" height="5" rx="2.5" fill="{THEME['teal']}"/>
+        <text x="472" y="182" class="sans" font-size="17.5" fill="{muted}">Extensions, themes, tools, and creative web experiments.</text>
 
         {latest_projects_s3}
 
         <a href="{esc(website_url)}/projects" target="_blank">
-          <text x="436" y="438" class="mono" font-size="11.5" fill="{THEME['teal']}" text-decoration="underline">Browse full gallery at {esc(website_label)}/projects</text>
+          <text x="472" y="576" class="mono" font-size="15.5" fill="{THEME['teal']}" text-decoration="underline">Browse full gallery at {esc(website_label)}/projects</text>
         </a>
       </g>
 
-      <!-- Clickable slide indicator pills (clean uncrowded top-right corner!) -->
-      <g id="slide-nav" transform="translate(1140, 82)">
+      <!-- Clickable slide indicator pills -->
+      <g id="slide-nav" transform="translate(1152, 96)">
         <a href="#slide1" aria-label="Slide 1: Profile">
           <g class="slide-dot-btn">
-            <rect x="0" y="0" width="24" height="22" fill="transparent"/>
-            <rect class="dot-visual dot-ind-1" x="3" y="9" width="18" height="5" rx="2.5" fill="{c_orange}"/>
+            <rect x="0" y="0" width="26" height="24" fill="transparent"/>
+            <rect class="dot-visual dot-ind-1" x="3" y="9" width="20" height="6" rx="3" fill="{c_orange}"/>
           </g>
         </a>
         <a href="#slide2" aria-label="Slide 2: Latest Projects">
           <g class="slide-dot-btn">
-            <rect x="24" y="0" width="24" height="22" fill="transparent"/>
-            <rect class="dot-visual dot-ind-2" x="27" y="9" width="18" height="5" rx="2.5" fill="{bdr}"/>
+            <rect x="28" y="0" width="26" height="24" fill="transparent"/>
+            <rect class="dot-visual dot-ind-2" x="31" y="9" width="20" height="6" rx="3" fill="{bdr}"/>
           </g>
         </a>
         <a href="#slide3" aria-label="Slide 3: More Projects">
           <g class="slide-dot-btn">
-            <rect x="48" y="0" width="24" height="22" fill="transparent"/>
-            <rect class="dot-visual dot-ind-3" x="51" y="9" width="18" height="5" rx="2.5" fill="{bdr}"/>
+            <rect x="56" y="0" width="26" height="24" fill="transparent"/>
+            <rect class="dot-visual dot-ind-3" x="59" y="9" width="20" height="6" rx="3" fill="{bdr}"/>
           </g>
         </a>
       </g>
     </g>
 
     <g class="ticker-box">
-      <rect class="ticker-border" x="44" y="476" width="1172" height="36" rx="10" fill="{surf}" stroke="{bdr}" stroke-width="1"/>
+      <rect class="ticker-border" x="46" y="628" width="1188" height="52" rx="14" fill="{surf}" stroke="{bdr}" stroke-width="1.2"/>
       <g clip-path="url(#tickerClip)">
         <g class="ticker-track">
-          <text x="64" y="499" class="mono" font-size="12" font-weight="600">{marquee_svg}</text>
+          <text x="68" y="660" class="mono" font-size="16" font-weight="600">{marquee_svg}</text>
         </g>
       </g>
     </g>
 
-    <rect x="1" y="1" width="1258" height="538" rx="20" fill="none" stroke="{bdr}" stroke-width="1.4"/>
-    <rect class="trim-outer" x="1" y="1" width="1258" height="538" rx="20" fill="none" stroke="url(#accentBar)" stroke-width="2.5" pointer-events="none"/>
+    <rect x="1" y="1" width="1278" height="718" rx="24" fill="none" stroke="{bdr}" stroke-width="1.5"/>
+    <rect class="trim-outer" x="1" y="1" width="1278" height="718" rx="24" fill="none" stroke="url(#accentBar)" stroke-width="2.8" pointer-events="none"/>
   </g>
 </svg>
 '''
