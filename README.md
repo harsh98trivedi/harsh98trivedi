@@ -401,16 +401,64 @@ I live in India, maintain open source WordPress plugins and browser utilities, a
 
 ## Community and volunteering
 
-| Event | Role | Summary |
-|:---|:---|:---|
-| <a href="https://asia.wordcamp.org/2026/"><img src="https://res.cloudinary.com/dtxanlb46/image/upload/v1789652213/WCAsia_2026_YouTube_with_visible_accent_v2_dkjwsq.png" width="210" style="border-radius:8px;" alt="WordCamp Asia 2026" /></a> | WordCamp Asia 2026<br/>*Designer* (April 2026) | As a Design Volunteer for WordCamp Asia, I contributed to creating visually engaging assets to support event branding and communication. |
-| <a href="https://mumbai.wordcamp.org/2023/"><img src="https://res.cloudinary.com/dtxanlb46/image/upload/v1768681751/JAw06PA_b9nszr.jpg" width="210" style="border-radius:8px;" alt="WordCamp Mumbai 2023" /></a> | WordCamp Mumbai 2023<br/>*Photographer* (October 2023) | I volunteered as an Event Photographer and Content Capturer for WordCamp Mumbai 2023. |
-| <a href="https://www.instagram.com/wpqrstalks/"><img src="https://res.cloudinary.com/dtxanlb46/image/upload/v1777232202/WPQRST_m6apoq.png" width="210" style="border-radius:8px;" alt="WPQRST" /></a> | WPQRST<br/>*Podcast Production* (March 2023) | As a volunteer with WPQRST, I contribute to the end-to-end production of podcast content by researching and preparing engaging interview questions, assisting in video shooting, and editing episodes f... |
-| <a href="https://asia.wordcamp.org/2023/"><img src="https://res.cloudinary.com/dtxanlb46/image/upload/v1768681766/KfemXxf_lgc26x.png" width="210" style="border-radius:8px;" alt="WordCamp Asia 2023" /></a> | WordCamp Asia 2023<br/>*Social Media Handler* (February 2023) | I volunteered at WordCamp Asia 2023 as a Social Media Handler. My duties included taking photographs of the event and uploading them to WordCamp Asia's Social Media Handles. |
-| <a href="https://gdg.community.dev/gdg-kanpur/"><img src="https://res.cloudinary.com/dtxanlb46/image/upload/v1768681778/mv47UYz_cgaakm.png" width="210" style="border-radius:8px;" alt="Google Developers Group Kanpur" /></a> | Google Developers Group Kanpur<br/>*Organizer* (March 2022) | Organizing events as a member of the GDG Kanpur team has been a rewarding experience. |
-| <a href="https://defcon9111.org/"><img src="https://res.cloudinary.com/dtxanlb46/image/upload/v1768681799/VEOcSv1_qiti8b.png" width="210" style="border-radius:8px;" alt="DEF CON Delhi" /></a> | DEF CON Delhi<br/>*Web Developer* (August 2020) | Volunteering as the lead web developer for DefCon Delhi has been an incredibly rewarding experience. |
-| <a href="https://nagpur.wordcamp.org/2019/"><img src="https://res.cloudinary.com/dtxanlb46/image/upload/v1768681822/f3w5YSj_y5efdg.png" width="210" style="border-radius:8px;" alt="WordCamp Nagpur 2019" /></a> | WordCamp Nagpur 2019<br/>*Social Media Handler* (August 2019) | I volunteered at WordCamp Nagpur 2019 as a Social Media Handler, where I was responsible for clicking photos and uploading them to the event's social media accounts. |
-| <a href="https://kanpur.wordcamp.org/2018/"><img src="https://res.cloudinary.com/dtxanlb46/image/upload/v1768681841/WordCamp-Kanpur-2018_lth6ib.jpg" width="210" style="border-radius:8px;" alt="WordCamp Kanpur 2018" /></a> | WordCamp Kanpur 2018<br/>*Sponsor Wrangler and Graphic Designer* (August 2018) | Volunteering at WordCamp Kanpur 2018 as a Sponsor Wrangler and Graphic Designer was a unique and rewarding experience. |
+<table width="100%" style="table-layout: fixed;">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="https://asia.wordcamp.org/2026/" target="_blank" rel="noreferrer">
+        <img src="https://res.cloudinary.com/dtxanlb46/image/upload/v1789652213/WCAsia_2026_YouTube_with_visible_accent_v2_dkjwsq.png" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;" alt="WordCamp Asia 2026" />
+        <br /><strong>WordCamp Asia 2026</strong>
+      </a><br/><em>Designer</em> (April 2026)<br/><sub>As a Design Volunteer for WordCamp Asia, I contributed to creating visually engaging assets to support event branding and communication.</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="https://mumbai.wordcamp.org/2023/" target="_blank" rel="noreferrer">
+        <img src="https://res.cloudinary.com/dtxanlb46/image/upload/v1768681751/JAw06PA_b9nszr.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;" alt="WordCamp Mumbai 2023" />
+        <br /><strong>WordCamp Mumbai 2023</strong>
+      </a><br/><em>Photographer</em> (October 2023)<br/><sub>I volunteered as an Event Photographer and Content Capturer for WordCamp Mumbai 2023.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="https://www.instagram.com/wpqrstalks/" target="_blank" rel="noreferrer">
+        <img src="https://res.cloudinary.com/dtxanlb46/image/upload/v1777232202/WPQRST_m6apoq.png" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;" alt="WPQRST" />
+        <br /><strong>WPQRST</strong>
+      </a><br/><em>Podcast Production</em> (March 2023)<br/><sub>As a volunteer with WPQRST, I contribute to the end-to-end production of podcast content by researching and preparing engaging interview questio...</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="https://asia.wordcamp.org/2023/" target="_blank" rel="noreferrer">
+        <img src="https://res.cloudinary.com/dtxanlb46/image/upload/v1768681766/KfemXxf_lgc26x.png" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;" alt="WordCamp Asia 2023" />
+        <br /><strong>WordCamp Asia 2023</strong>
+      </a><br/><em>Social Media Handler</em> (February 2023)<br/><sub>I volunteered at WordCamp Asia 2023 as a Social Media Handler.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="https://gdg.community.dev/gdg-kanpur/" target="_blank" rel="noreferrer">
+        <img src="https://res.cloudinary.com/dtxanlb46/image/upload/v1768681778/mv47UYz_cgaakm.png" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;" alt="Google Developers Group Kanpur" />
+        <br /><strong>Google Developers Group Kanpur</strong>
+      </a><br/><em>Organizer</em> (March 2022)<br/><sub>Organizing events as a member of the GDG Kanpur team has been a rewarding experience.</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="https://defcon9111.org/" target="_blank" rel="noreferrer">
+        <img src="https://res.cloudinary.com/dtxanlb46/image/upload/v1768681799/VEOcSv1_qiti8b.png" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;" alt="DEF CON Delhi" />
+        <br /><strong>DEF CON Delhi</strong>
+      </a><br/><em>Web Developer</em> (August 2020)<br/><sub>Volunteering as the lead web developer for DefCon Delhi has been an incredibly rewarding experience.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="https://nagpur.wordcamp.org/2019/" target="_blank" rel="noreferrer">
+        <img src="https://res.cloudinary.com/dtxanlb46/image/upload/v1768681822/f3w5YSj_y5efdg.png" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;" alt="WordCamp Nagpur 2019" />
+        <br /><strong>WordCamp Nagpur 2019</strong>
+      </a><br/><em>Social Media Handler</em> (August 2019)<br/><sub>I volunteered at WordCamp Nagpur 2019 as a Social Media Handler, where I was responsible for clicking photos and uploading them to the event&#x27;s s...</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="https://kanpur.wordcamp.org/2018/" target="_blank" rel="noreferrer">
+        <img src="https://res.cloudinary.com/dtxanlb46/image/upload/v1768681841/WordCamp-Kanpur-2018_lth6ib.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;" alt="WordCamp Kanpur 2018" />
+        <br /><strong>WordCamp Kanpur 2018</strong>
+      </a><br/><em>Sponsor Wrangler and Graphic Designer</em> (August 2018)<br/><sub>Volunteering at WordCamp Kanpur 2018 as a Sponsor Wrangler and Graphic Designer was a unique and rewarding experience.</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 

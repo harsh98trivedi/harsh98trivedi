@@ -1242,21 +1242,35 @@ def generate_footer_cover_svg(
       .f-trim-border {{ stroke-dasharray: 380 2920; animation: trimFooterBorder 9.5s linear infinite; }}
       .f-trim-line {{ stroke-dasharray: 220 1040; animation: trimFooterLine 5.5s linear infinite; }}
       .matrix-col {{ animation: matrixFallFooter linear infinite; }}
+
+      /* Rich footer SVG :hover effects */
+      .footer-img {{
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+        transform-origin: 630px 158px;
+      }}
+      .footer-root:hover .footer-img {{
+        transform: scale(1.03);
+        filter: brightness(1.08) saturate(1.1);
+      }}
+      .footer-root:hover .footer-border {{ stroke: {THEME['teal']}; stroke-width: 2; }}
+      .footer-root:hover .f-trim-border {{ animation-duration: 4.5s; }}
+      .footer-root:hover .f-trim-line {{ animation-duration: 2.6s; }}
+
       .social-btn {{ transition: transform 0.2s ease; }}
       .social-btn:hover {{ transform: translateY(-3px); }}
       .social-btn:hover .s-ring {{ opacity: 1; }}
       .social-btn:hover .s-bg {{ fill: {THEME['surface_hover']}; }}
-      .fbtn {{ transition: transform 0.2s ease, opacity 0.2s ease; }}
-      .fbtn:hover {{ transform: translateY(-2px); opacity: 0.9; }}
+      .fbtn {{ transition: transform 0.2s ease, filter 0.2s ease; }}
+      .fbtn:hover {{ transform: translateY(-2px); filter: brightness(1.12); }}
       .flogo {{ transition: transform 0.3s ease; transform-origin: 22px 22px; }}
-      .flogo:hover {{ transform: rotate(-10deg) scale(1.08); }}
+      .flogo:hover {{ transform: rotate(-10deg) scale(1.1); }}
     </style>
   </defs>
 
-  <g clip-path="url(#fcClip)">
+  <g class="footer-root" clip-path="url(#fcClip)">
     <rect width="1260" height="392" fill="{THEME['bg']}"/>
 
-    <image href="{cover_data_uri}" x="0" y="0" width="1260" height="315" preserveAspectRatio="xMidYMid slice"/>
+    <image class="footer-img" href="{cover_data_uri}" x="0" y="0" width="1260" height="315" preserveAspectRatio="xMidYMid slice"/>
     <!-- Subtle Matrix rain overlay -->
     <g pointer-events="none">
       {matrix_rain_footer}
@@ -1301,7 +1315,7 @@ def generate_footer_cover_svg(
       </a>
     </g>
 
-    <rect x="1" y="1" width="1258" height="390" rx="20" fill="none" stroke="{THEME['border']}" stroke-width="1.4"/>
+    <rect class="footer-border" x="1" y="1" width="1258" height="390" rx="20" fill="none" stroke="{THEME['border']}" stroke-width="1.4"/>
     <rect class="f-trim-border" x="1" y="1" width="1258" height="390" rx="20" fill="none" stroke="url(#accentRule)" stroke-width="2.5" pointer-events="none"/>
   </g>
 </svg>
@@ -1394,23 +1408,38 @@ def generate_readme(
     featured_html = render_projects_table(projects[:6])
     more_html = render_projects_table(projects[6:]) if len(projects) > 6 else ""
 
-    vol_rows: list[str] = []
-    for v in volunteering:
-        if not isinstance(v, dict):
-            continue
-        v_title = clean_dashes(v.get("title") or v.get("organization") or "Community role")
-        v_role = clean_dashes(v.get("role") or "")
-        v_period = clean_dashes(str(v.get("period") or "").replace(",", ""))
-        v_img = esc(v.get("image") or "")
-        v_link = esc(v.get("link") or "#")
-        v_desc = md_esc(first_sentence(v.get("description") or "", 200))
-        img_cell = (
-            f'<a href="{v_link}"><img src="{v_img}" width="210" style="border-radius:8px;" alt="{esc(v_title)}" /></a>'
-            if v_img
-            else f'<a href="{v_link}">{esc(v_title)}</a>'
-        )
-        vol_rows.append(f"| {img_cell} | {md_esc(v_title)}<br/>*{md_esc(v_role)}* ({md_esc(v_period)}) | {v_desc} |")
-    volunteering_md = "\n".join(vol_rows)
+    # Large, clean 2-column visual card grid for Community & Volunteering
+    vol_lines = ['<table width="100%" style="table-layout: fixed;">']
+    for i in range(0, len(volunteering), 2):
+        pair = volunteering[i : i + 2]
+        vol_lines.append("  <tr>")
+        for v in pair:
+            if not isinstance(v, dict):
+                continue
+            v_title = esc(clean_dashes(v.get("title") or v.get("organization") or "Community role"))
+            v_role = esc(clean_dashes(v.get("role") or ""))
+            v_period = esc(clean_dashes(str(v.get("period") or "").replace(",", "")))
+            v_img = esc(v.get("image") or "")
+            v_link = esc(v.get("link") or "#")
+            v_desc = esc(first_sentence(v.get("description") or "", 145))
+            img_tag = (
+                f'        <img src="{v_img}" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;" alt="{v_title}" />\n'
+                if v_img
+                else ""
+            )
+            vol_lines.append(
+                '    <td width="50%" align="center" valign="top">\n'
+                f'      <a href="{v_link}" target="_blank" rel="noreferrer">\n'
+                f"{img_tag}"
+                f'        <br /><strong>{v_title}</strong>\n'
+                f'      </a><br/><em>{v_role}</em> ({v_period})<br/><sub>{v_desc}</sub>\n'
+                "    </td>"
+            )
+        if len(pair) == 1:
+            vol_lines.append('    <td width="50%" align="center" valign="top"></td>')
+        vol_lines.append("  </tr>")
+    vol_lines.append("</table>")
+    volunteering_md = "\n".join(vol_lines)
 
     # Articles sorted oldest to newest WITH published date
     article_rows = [
@@ -1531,8 +1560,6 @@ I live in {location}, maintain open source WordPress plugins and browser utiliti
 
 ## Community and volunteering
 
-| Event | Role | Summary |
-|:---|:---|:---|
 {volunteering_md}
 
 ---
