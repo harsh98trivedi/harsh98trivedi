@@ -15,13 +15,13 @@
 
 <p align="center">
   <a href="https://harshtrivedi.in" target="_blank" rel="noreferrer">
-    <img src="https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/banner.svg?v=7bed2b67" width="100%" alt="Harsh Trivedi" />
+    <img src="https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/banner.svg?v=e6e22d5b" width="100%" alt="Harsh Trivedi" />
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/harsh98trivedi?tab=followers"><img src="./assets/badge-followers.svg" height="32" alt="Followers" /></a>&nbsp;&nbsp;
-  <a href="https://github.com/harsh98trivedi?tab=repositories"><img src="./assets/badge-repos.svg" height="32" alt="Public repos" /></a>&nbsp;&nbsp;
+  <a href="https://github.com/harsh98trivedi?tab=followers"><img src="https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/badge-followers.svg?v=c1fbb05f" height="32" alt="Followers" /></a>&nbsp;&nbsp;
+  <a href="https://github.com/harsh98trivedi?tab=repositories"><img src="https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/badge-repos.svg?v=343fbd36" height="32" alt="Public repos" /></a>&nbsp;&nbsp;
   <a href="https://harshtrivedi.in"><img src="./assets/badge-portfolio.svg" height="32" alt="Portfolio" /></a>&nbsp;&nbsp;
   <a href="https://www.techetarian.com"><img src="./assets/badge-blog.svg" height="32" alt="Blog" /></a>
 </p>
@@ -46,7 +46,7 @@
 
 Harsh Trivedi is an Enterprise Solutions Engineer and full-stack web developer based in Bengaluru, India. Over more than five years in enterprise SaaS technical support and customer success, he has managed 40 or more concurrent enterprise accounts across 20 countries, kept SLA compliance at 95 percent, reduced repeat support tickets by about 30 percent through documentation, and handled P1 and P2 incidents for a critical event management platform protecting more than 800 million people. He also builds WordPress plugins, progressive web apps, and browser extensions, and has published technology articles on Techetarian.com since 2015.
 
-I live in India, maintain open source WordPress plugins and browser utilities, and write technical guides on [techetarian.com](https://www.techetarian.com). On GitHub I have 46 public repositories, 187 followers, and 11 following. You can reach me at [hi@harshtrivedi.in](mailto:hi@harshtrivedi.in) or visit [harshtrivedi.in](https://harshtrivedi.in).
+I live in India, maintain open source WordPress plugins and browser utilities, and write technical guides on [techetarian.com](https://www.techetarian.com). On GitHub I have 46 public repositories, 188 followers, and 10 following. You can reach me at [hi@harshtrivedi.in](mailto:hi@harshtrivedi.in) or visit [harshtrivedi.in](https://harshtrivedi.in).
 
 <p align="center">
   <a href="https://linkedin.com/in/harsh98trivedi" target="_blank" title="LinkedIn"><img src="https://skillicons.dev/icons?i=linkedin" width="38" height="38" alt="LinkedIn" /></a>&nbsp;
@@ -495,6 +495,6 @@ I live in India, maintain open source WordPress plugins and browser utilities, a
 
 <p align="center">
   <a href="https://harshtrivedi.in" target="_blank" rel="noreferrer">
-    <img src="https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/footer-cover.svg?v=e67285bd" width="100%" alt="Harsh Trivedi" />
+    <img src="https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/footer-cover.svg?v=1419d2f9" width="100%" alt="Harsh Trivedi" />
   </a>
 </p>

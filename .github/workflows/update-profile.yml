@@ -2,8 +2,8 @@ name: Update Profile README & Animated Banner
 
 on:
   schedule:
-    # Run every day at 00:30 UTC (06:00 IST)
-    - cron: "30 0 * * *"
+    # Run every 6 hours to keep GitHub stats fresh
+    - cron: "0 */6 * * *"
   workflow_dispatch:
   push:
     paths:
@@ -29,6 +29,8 @@ jobs:
         run: pip install pyyaml pillow
 
       - name: Generate README.md and SVG assets
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/update_readme.py
 
       - name: Commit and push changes if updated

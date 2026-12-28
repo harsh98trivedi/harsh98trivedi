@@ -20,6 +20,7 @@ import hashlib
 import html
 import io
 import json
+import os
 import random
 import re
 import sys
@@ -228,13 +229,14 @@ def sprite_namaste_to_svg(path: Path, origin_x: float, origin_y: float, pixel_si
 
 
 def fetch_text(url: str, timeout: int = 25) -> str:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "harsh98trivedi-profile-builder/1.0",
-            "Accept": "application/vnd.github+json, text/plain, */*",
-        },
-    )
+    headers = {
+        "User-Agent": "harsh98trivedi-profile-builder/1.0",
+        "Accept": "application/vnd.github+json, text/plain, */*",
+    }
+    gh_token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+    if gh_token and "api.github.com" in url:
+        headers["Authorization"] = f"Bearer {gh_token}"
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="replace")
 
@@ -1447,8 +1449,15 @@ def generate_readme(
 
     banner_ver = hashlib.sha1(BANNER_PATH.read_bytes()).hexdigest()[:8] if BANNER_PATH.exists() else "1"
     footer_ver = hashlib.sha1(FOOTER_PATH.read_bytes()).hexdigest()[:8] if FOOTER_PATH.exists() else "1"
-    banner_src = f"https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/banner.svg?v={banner_ver}"
-    footer_src = f"https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/footer-cover.svg?v={footer_ver}"
+    followers_badge_path = ASSETS_DIR / "badge-followers.svg"
+    repos_badge_path = ASSETS_DIR / "badge-repos.svg"
+    followers_ver = hashlib.sha1(followers_badge_path.read_bytes()).hexdigest()[:8] if followers_badge_path.exists() else "1"
+    repos_ver = hashlib.sha1(repos_badge_path.read_bytes()).hexdigest()[:8] if repos_badge_path.exists() else "1"
+    raw_base = "https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets"
+    banner_src = f"{raw_base}/banner.svg?v={banner_ver}"
+    footer_src = f"{raw_base}/footer-cover.svg?v={footer_ver}"
+    followers_badge_src = f"{raw_base}/badge-followers.svg?v={followers_ver}"
+    repos_badge_src = f"{raw_base}/badge-repos.svg?v={repos_ver}"
 
     readme = f"""<div itemscope itemtype="https://schema.org/Person">
   <meta itemprop="name" content="{esc(name)}" />
@@ -1472,8 +1481,8 @@ def generate_readme(
 </p>
 
 <p align="center">
-  <a href="{esc(github_url)}?tab=followers"><img src="./assets/badge-followers.svg" height="32" alt="Followers" /></a>&nbsp;&nbsp;
-  <a href="{esc(github_url)}?tab=repositories"><img src="./assets/badge-repos.svg" height="32" alt="Public repos" /></a>&nbsp;&nbsp;
+  <a href="{esc(github_url)}?tab=followers"><img src="{followers_badge_src}" height="32" alt="Followers" /></a>&nbsp;&nbsp;
+  <a href="{esc(github_url)}?tab=repositories"><img src="{repos_badge_src}" height="32" alt="Public repos" /></a>&nbsp;&nbsp;
   <a href="{esc(website)}"><img src="./assets/badge-portfolio.svg" height="32" alt="Portfolio" /></a>&nbsp;&nbsp;
   <a href="{esc(blog)}"><img src="./assets/badge-blog.svg" height="32" alt="Blog" /></a>
 </p>
