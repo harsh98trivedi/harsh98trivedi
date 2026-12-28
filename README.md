@@ -15,13 +15,13 @@
 
 <p align="center">
   <a href="https://harshtrivedi.in" target="_blank" rel="noreferrer">
-    <img src="https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/banner.svg?v=e6e22d5b" width="100%" alt="Harsh Trivedi" />
+    <img src="https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/banner.svg?v=6e70ff43" width="100%" alt="Harsh Trivedi" />
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/harsh98trivedi?tab=followers"><img src="https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/badge-followers.svg?v=c1fbb05f" height="32" alt="Followers" /></a>&nbsp;&nbsp;
-  <a href="https://github.com/harsh98trivedi?tab=repositories"><img src="https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/badge-repos.svg?v=343fbd36" height="32" alt="Public repos" /></a>&nbsp;&nbsp;
+  <a href="https://github.com/harsh98trivedi?tab=followers"><img src="https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/badge-followers.svg?v=e34de2e8" height="32" alt="Followers" /></a>&nbsp;&nbsp;
+  <a href="https://github.com/harsh98trivedi?tab=repositories"><img src="https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/badge-repos.svg?v=0d2ae5d5" height="32" alt="Public repos" /></a>&nbsp;&nbsp;
   <a href="https://harshtrivedi.in"><img src="./assets/badge-portfolio.svg" height="32" alt="Portfolio" /></a>&nbsp;&nbsp;
   <a href="https://www.techetarian.com"><img src="./assets/badge-blog.svg" height="32" alt="Blog" /></a>
 </p>
@@ -495,6 +495,6 @@ I live in India, maintain open source WordPress plugins and browser utilities, a
 
 <p align="center">
   <a href="https://harshtrivedi.in" target="_blank" rel="noreferrer">
-    <img src="https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/footer-cover.svg?v=1419d2f9" width="100%" alt="Harsh Trivedi" />
+    <img src="https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/footer-cover.svg?v=e67285bd" width="100%" alt="Harsh Trivedi" />
   </a>
 </p>
