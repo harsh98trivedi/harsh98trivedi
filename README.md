@@ -10,12 +10,12 @@
   <meta itemprop="sameAs" content="https://behance.net/harsh98trivedi" />
   <meta itemprop="sameAs" content="https://profiles.wordpress.org/harsh98trivedi/" />
   <meta itemprop="sameAs" content="https://www.techetarian.com" />
-  <meta itemprop="description" content="Howdy, I&#x27;m Harsh Trivedi. I&#x27;m passionate Tech Lover Inspired by Imagination. Apart from being an ardent tech enthusiast, I love spending time on design tools and exploring open-source projects. I enjoy tweaking and tinkering with the gadgets I own, and apart from all this, I enjoy spending my time watching content from some of my favorite creators. Playing with new software and apps acts like dopamine for me." />
+  <meta itemprop="description" content="Harsh Trivedi is an Enterprise Solutions Engineer and full-stack web developer based in Bengaluru, India. Over more than five years in enterprise SaaS technical support and customer success, he has managed 40 or more concurrent enterprise accounts across 20 countries, kept SLA compliance at 95 percent, reduced repeat support tickets by about 30 percent through documentation, and handled P1 and P2 incidents for a critical event management platform protecting more than 800 million people. He also builds WordPress plugins, progressive web apps, and browser extensions, and has published technology articles on Techetarian.com since 2015." />
 </div>
 
 <p align="center">
   <a href="https://harshtrivedi.in" target="_blank" rel="noreferrer">
-    <img src="https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/banner.svg?v=b8a4f0c3" width="100%" alt="Harsh Trivedi" />
+    <img src="https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/banner.svg?v=d0cfd1c6" width="100%" alt="Harsh Trivedi" />
   </a>
 </p>
 
@@ -44,7 +44,7 @@
 
 ## About
 
-Howdy, I'm Harsh Trivedi. I'm passionate Tech Lover Inspired by Imagination. Apart from being an ardent tech enthusiast, I love spending time on design tools and exploring open-source projects. I enjoy tweaking and tinkering with the gadgets I own, and apart from all this, I enjoy spending my time watching content from some of my favorite creators. Playing with new software and apps acts like dopamine for me.
+Harsh Trivedi is an Enterprise Solutions Engineer and full-stack web developer based in Bengaluru, India. Over more than five years in enterprise SaaS technical support and customer success, he has managed 40 or more concurrent enterprise accounts across 20 countries, kept SLA compliance at 95 percent, reduced repeat support tickets by about 30 percent through documentation, and handled P1 and P2 incidents for a critical event management platform protecting more than 800 million people. He also builds WordPress plugins, progressive web apps, and browser extensions, and has published technology articles on Techetarian.com since 2015.
 
 I live in India, maintain open source WordPress plugins and browser utilities, and write technical guides on [techetarian.com](https://www.techetarian.com). On GitHub I have 46 public repositories, 188 followers, and 10 following. You can reach me at [hi@harshtrivedi.in](mailto:hi@harshtrivedi.in) or visit [harshtrivedi.in](https://harshtrivedi.in).
 
@@ -52,7 +52,7 @@ I live in India, maintain open source WordPress plugins and browser utilities, a
   <a href="https://linkedin.com/in/harsh98trivedi" target="_blank" title="LinkedIn"><img src="https://skillicons.dev/icons?i=linkedin" width="38" height="38" alt="LinkedIn" /></a>&nbsp;
   <a href="https://twitter.com/harsh98trivedi" target="_blank" title="X"><img src="https://raw.githubusercontent.com/edent/SuperTinyIcons/master/images/svg/x.svg" width="38" height="38" alt="X" /></a>&nbsp;
   <a href="https://instagram.com/harsh98trivedi" target="_blank" title="Instagram"><img src="https://skillicons.dev/icons?i=instagram" width="38" height="38" alt="Instagram" /></a>&nbsp;
-  <a href="https://www.facebook.com/harsh98trivedi/" target="_blank" title="Facebook"><img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/facebook.svg" width="38" height="38" alt="Facebook" /></a>&nbsp;
+  <a href="https://facebook.com/harsh98trivedi" target="_blank" title="Facebook"><img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/facebook.svg" width="38" height="38" alt="Facebook" /></a>&nbsp;
   <a href="https://discordapp.com/users/3527" target="_blank" title="Discord"><img src="https://skillicons.dev/icons?i=discord" width="38" height="38" alt="Discord" /></a>&nbsp;
   <a href="https://behance.net/harsh98trivedi" target="_blank" title="Behance"><img src="https://raw.githubusercontent.com/edent/SuperTinyIcons/master/images/svg/behance.svg" width="38" height="38" alt="Behance" /></a>&nbsp;
   <a href="https://youtube.com/@harsh98trivedi" target="_blank" title="YouTube"><img src="https://raw.githubusercontent.com/edent/SuperTinyIcons/master/images/svg/youtube.svg" width="38" height="38" alt="YouTube" /></a>&nbsp;
@@ -81,7 +81,37 @@ I live in India, maintain open source WordPress plugins and browser utilities, a
 
 ## Experience
 
+### Everbridge: Senior Technical Support Engineer
+<sub>May 2025 to Jan 2026, Bengaluru / Remote</sub>
 
+- Led technical support for a critical event management SaaS platform covering 800M+ people across 20+ countries.
+- Kept SLA compliance at 95% while handling 40+ concurrent active cases in a 24/7 global queue.
+- Handled P1 and P2 incidents with resolution times 40% faster than SLA targets.
+- Mentored 3 to 4 Associate Support Engineers and wrote knowledge base documentation that cut repeat tickets by about 30%.
+
+### Acquia: DXP Support Engineer / Support Specialist (Acquia DAM)
+<sub>Jul 2023 to May 2025, Remote, India</sub>
+
+- Managed 30+ enterprise accounts in Salesforce Service Cloud during the Widen to Acquia DAM migration.
+- Configured Cloudflare and Akamai CDN settings, DNS records, SSL certificates, and Drupal Cloud hosting.
+- Wrote 15+ knowledge base articles and helped migrate support workflows from Help Scout to Salesforce.
+
+### Saturday Drive: Technical Support Engineer (Ninja Forms)
+<sub>Mar 2022 to Nov 2022, Cleveland, TN / Remote</sub>
+
+- Supported Ninja Forms (1M+ active installs), closing 50+ tickets per week in ZohoDesk.
+- Fixed WordPress plugin conflicts, AJAX errors, conditional logic bugs, and payment gateway failures.
+
+### LiquidWeb / LearnDash (Stellar WP): WordPress Solutions Engineer
+<sub>Sep 2020 to Mar 2022, Lansing, MI / Remote</sub>
+
+- Provided Tier 2 WordPress support for Fortune 500 companies and universities via Help Scout and Jira.
+
+### Freelance: Full-Stack Web Developer and WordPress Specialist
+<sub>2015 to Present, Remote</sub>
+
+- Built 20+ client websites including tltboard.com, kidzjunction.ca, maarula.in, and worldtradecorporation.in.
+- Published Romeo Redirect Manager on WordPress.org for bulk redirects, slug conflict checks, and 404 tracking.
 
 ---
 
@@ -95,7 +125,7 @@ I live in India, maintain open source WordPress plugins and browser utilities, a
       <a href="https://github.com/harsh98trivedi/Juliet-Just-Masks">
         <img src="https://raw.githubusercontent.com/harsh98trivedi/Juliet-Just-Masks/master/assets/images/meta.jpg" style="width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:10px;" alt="Juliet Just Masks" />
         <br /><strong>Juliet Just Masks</strong>
-      </a><br/><sub></sub>
+      </a><br/><sub>URL Masking, Mask Manager &amp; Native Reverse Proxy Companion for WordPress</sub>
     </td>
     <td width="50%" align="center" valign="top">
       <a href="https://github.com/harsh98trivedi/TripFuelCalci">
@@ -438,7 +468,14 @@ I live in India, maintain open source WordPress plugins and browser utilities, a
 
 | Published | Article | Read time |
 |:---|:---|:---|
-
+| Dec 28, 2018 | [Hello World](https://harsh98trivedi.github.io/blog/hello-world/) | 2 min read |
+| Apr 30, 2019 | [Expectations Hurt](https://harsh98trivedi.github.io/blog/expectations-hurt/) | 8 min read |
+| Sep 30, 2020 | [Pixels and Emotions](https://harsh98trivedi.github.io/blog/pixels-and-emotions/) | 4 min read |
+| Apr 10, 2021 | [All about JAM-Stack](https://harsh98trivedi.github.io/blog/all-about-jam-stack/) | 5 min read |
+| Jun 06, 2022 | [How to Create a Jekyll Site](https://harsh98trivedi.github.io/blog/how-to-create-a-jekyll-site/) | 5 min read |
+| Nov 15, 2022 | [LDR Alarm using Arduino](https://harsh98trivedi.github.io/blog/ldr-alarm-using-arduino/) | 3 min read |
+| Apr 13, 2023 | [Job Love Requires Adaptability](https://harsh98trivedi.github.io/blog/job-love-requires-adaptability/) | 4 min read |
+| Dec 18, 2023 | [The Loop of Existence](https://harsh98trivedi.github.io/blog/the-loop-of-existence/) | 6 min read |
 
 ---
 
@@ -448,7 +485,11 @@ I live in India, maintain open source WordPress plugins and browser utilities, a
 
 | Certification | Issuer | Issued |
 |:---|:---|:---|
-
+| Generative AI Mastermind | Outskill | Oct 2025 |
+| Incident Operator and Administrator | Everbridge | Aug 2025 |
+| Integrating GenAI into Strategy | LinkedIn Learning | Aug 2025 |
+| Mass Notification Sender | Everbridge | Jul 2025 |
+| JavaScript Bootcamp | Coursera | Jul 2023 |
 
 ---
 
