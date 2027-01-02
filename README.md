@@ -15,7 +15,7 @@
 
 <p align="center">
   <a href="https://harshtrivedi.in" target="_blank" rel="noreferrer">
-    <img src="https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/banner.svg?v=232e9d53" width="100%" alt="Harsh Trivedi" />
+    <img src="https://raw.githubusercontent.com/harsh98trivedi/harsh98trivedi/master/assets/banner.svg?v=5a21c2e4" width="100%" alt="Harsh Trivedi" />
   </a>
 </p>
 
